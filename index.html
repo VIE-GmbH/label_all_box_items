@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+
+    <title>Quick Label</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Librairie QRCode.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <!-- Zebra Browser Print -->
+    <script src="https://cdn.jsdelivr.net/gh/zebra-technologies/browser-print/browserprint.js"></script>
+</head>
+
+<body>
+
+    <h1>Verbindung zum Drucker</h1>
+
+    <label>Registrierte Drucker:</label>
+    <select id="savedIp">
+        <option value="10.152.2.39">ZD621-MC-01</option> // ZD621-MC-01
+        <option value="10.152.2.38">ZD621-MC-04</option> // ZD621-MC-04
+    </select>
+
+    <label>Oder eine neue IP eingeben:</label>
+    <input type="text" id="customIp" placeholder="z.B: 10.152.4.59">
+
+    <button onclick="goToApp()">Weiter</button>
+
+    <script>
+        function goToApp() {
+            let saved = document.getElementById("savedIp").value;
+            let custom = document.getElementById("customIp").value;
+            
+            let ip = custom !== "" ? custom : saved;
+
+            // Sauvegarde dans localStorage
+            localStorage.setItem("printerIP", ip);
+
+            // Redirection
+            window.location.href = "index2.html";
+        }
+    </script>
+
+    <script>
+    window.addEventListener("pageshow", () => {
+        const ip = document.getElementById("customIp");
+        if (ip) ip.value = "";
+    });
+    </script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
