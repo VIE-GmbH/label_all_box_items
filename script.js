@@ -197,17 +197,17 @@ function buildZPL() {
 ### Artikelnummer value
 ^FO31,145
 ^A0N,57,57          
-^FD${partNo}^FS
+^FD33699^FS
 
 ### Menge value 
 ^FO230,320
 ^A0N,40,40
-^FD${qty} ${unit}^FS
+^FD200 STK^FS
 
 ### QR code 
 ^FO31,280
 ^BQN,5,7
-^FDLA,${partNo}^FS
+^FDLA,33699^FS
 
 ### CE Logo 
 ^FO710,380
@@ -216,7 +216,7 @@ function buildZPL() {
 ### Product name 
 ^FO31,220
 ^A0N,28,28
-^FD${Description}^FS
+^FDIR Long Beam LYNX - L - 100 nuclear^FS
 ^XZ
 `;
 }
